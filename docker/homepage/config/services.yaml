@@ -5,11 +5,11 @@
         description: Local network gateway
     - Seafile:
         icon: seafile.png
-        href: http://seafile.lan
+        href: "{{HOMEPAGE_VAR_SEAFILE_URL}}"
         description: Private cloud storage & sync
     - Nginx Proxy Manager:
         icon: nginx-proxy-manager.png
-        href: http://nginx.lan
+        href: "{{HOMEPAGE_VAR_NPM_URL}}"
         description: Reverse proxy management
     - Postgres:
         icon: postgresql.png
