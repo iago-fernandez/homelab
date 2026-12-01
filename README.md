@@ -24,7 +24,7 @@ The system is built on a hybrid architecture, combining bare-metal networking da
 * **Homepage:** A secure, local dashboard providing centralized access to the infrastructure.
 * **Seafile:** A high-performance, private cloud storage solution with data syncing capabilities.
 * **Home Library System:** A custom-engineered, multi-container full-stack application (Rust/Axum API + SvelteKit/Nginx SPA) dedicated to physical asset management.
-* **PostgreSQL:** The primary relational database, securely isolated from external access, backing both Seafile and the Home Library API.
+* **PostgreSQL:** The primary relational database, securely isolated from external access, backing the Home Library API (while Seafile uses a dedicated MariaDB instance).
 * **Nginx Proxy Manager:** Handles internal reverse proxy routing and SSL certificate termination.
 * **WireGuard:** A bare-metal VPN implementation ensuring secure, encrypted remote access to the homelab.
 * **Print Server:** CUPS and Avahi mDNS daemons providing networked IPP printing and AirPrint discovery.
