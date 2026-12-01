@@ -13,8 +13,10 @@ services:
     restart: unless-stopped
     network_mode: host
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=192.168.1.200,192.168.1.200:3000,raspberry.lan,raspberry.lan:3000,home.lan,localhost,127.0.0.1
-      - HOMEPAGE_VAR_EXTERNAL_URL=http://raspberry.lan
+      - HOMEPAGE_ALLOWED_HOSTS=${HOMEPAGE_ALLOWED_HOSTS:-192.168.1.200,192.168.1.200:3000,raspberry.lan,raspberry.lan:3000,home.lan,localhost,127.0.0.1}
+      - HOMEPAGE_VAR_EXTERNAL_URL=${HOMEPAGE_VAR_EXTERNAL_URL:-http://raspberry.lan}
+      - HOMEPAGE_VAR_SEAFILE_URL=${HOMEPAGE_VAR_SEAFILE_URL:-http://seafile.lan}
+      - HOMEPAGE_VAR_NPM_URL=${HOMEPAGE_VAR_NPM_URL:-http://nginx.lan}
       - TZ=Europe/Madrid
       - LANG=en_US.UTF-8
     volumes:
