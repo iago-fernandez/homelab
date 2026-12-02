@@ -17,6 +17,7 @@ services:
       - HOMEPAGE_VAR_EXTERNAL_URL=${HOMEPAGE_VAR_EXTERNAL_URL}
       - HOMEPAGE_VAR_LIBRARY_URL=${HOMEPAGE_VAR_LIBRARY_URL}
       - HOMEPAGE_VAR_SEAFILE_URL=${HOMEPAGE_VAR_SEAFILE_URL}
+      - HOMEPAGE_VAR_VAULT_URL=${HOMEPAGE_VAR_VAULT_URL}
       - HOMEPAGE_VAR_BESZEL_URL=${HOMEPAGE_VAR_BESZEL_URL}
       - HOMEPAGE_VAR_NPM_URL=${HOMEPAGE_VAR_NPM_URL}
       - HOMEPAGE_VAR_CUPS_URL=${HOMEPAGE_VAR_CUPS_URL}
@@ -144,3 +145,16 @@ services:
     environment:
       - LISTEN=/beszel_socket/beszel.sock
       - KEY=${BESZEL_KEY:-}
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      - DOMAIN=${VAULTWARDEN_DOMAIN}
+      - SIGNUPS_ALLOWED=${VAULTWARDEN_SIGNUPS_ALLOWED:-false}
+      - TZ=Europe/Madrid
+    volumes:
+      - ./vaultwarden_data:/data
+    networks:
+      - proxy_net
