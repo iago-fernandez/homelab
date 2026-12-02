@@ -9,6 +9,7 @@ docker/postgres/
 docker/homepage/config/logs/
 docker/beszel_data/
 docker/beszel_socket/
+docker/vaultwarden_data/
 
 # OS generated files
 .DS_Store

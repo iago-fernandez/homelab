@@ -13,6 +13,13 @@
         server: my-docker
         container: seafile
         showStats: true
+    - Vaultwarden:
+        icon: vaultwarden.png
+        href: "{{HOMEPAGE_VAR_VAULT_URL}}"
+        description: Private password manager and vault
+        server: my-docker
+        container: vaultwarden
+        showStats: true
 
 - Infrastructure:
     - Beszel:

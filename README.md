@@ -26,6 +26,7 @@ The system is built on a hybrid architecture, combining bare-metal networking da
 * **Homepage:** A secure, local dashboard providing centralized access to the infrastructure.
 * **Beszel:** Lightweight server and container telemetry dashboard communicating over a local Unix socket.
 * **Seafile:** A high-performance, private cloud storage solution with data syncing capabilities.
+* **Vaultwarden:** A lightweight Rust-based password manager compatible with official Bitwarden clients.
 * **Home Library System:** A custom-engineered, multi-container full-stack application (Rust/Axum API + SvelteKit/Nginx SPA) dedicated to physical asset management.
 * **PostgreSQL:** The primary relational database, securely isolated from external access, backing the Home Library API (while Seafile uses a dedicated MariaDB instance).
 * **Nginx Proxy Manager:** Handles internal reverse proxy routing and SSL certificate termination.

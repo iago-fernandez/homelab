@@ -7,7 +7,7 @@ locale: en
 layout:
   Applications:
     style: grid
-    columns: 2
+    columns: 3
   Infrastructure:
     style: grid
     columns: 3

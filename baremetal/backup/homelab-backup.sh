@@ -59,6 +59,7 @@ BACKUP_PATHS=(
     "$HOMELAB_DIR/docker/home-library-api/uploads"
     "$HOMELAB_DIR/docker/nginx_data"
     "$HOMELAB_DIR/docker/beszel_data"
+    "$HOMELAB_DIR/docker/vaultwarden_data"
     "$HOMELAB_DIR/docker/.env"
     "$HOMELAB_DIR/docker/home-library-api/.env"
 )
