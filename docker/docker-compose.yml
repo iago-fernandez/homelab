@@ -18,6 +18,7 @@ services:
       - HOMEPAGE_VAR_LIBRARY_URL=${HOMEPAGE_VAR_LIBRARY_URL}
       - HOMEPAGE_VAR_SEAFILE_URL=${HOMEPAGE_VAR_SEAFILE_URL}
       - HOMEPAGE_VAR_VAULT_URL=${HOMEPAGE_VAR_VAULT_URL}
+      - HOMEPAGE_VAR_PDF_URL=${HOMEPAGE_VAR_PDF_URL}
       - HOMEPAGE_VAR_BESZEL_URL=${HOMEPAGE_VAR_BESZEL_URL}
       - HOMEPAGE_VAR_NPM_URL=${HOMEPAGE_VAR_NPM_URL}
       - HOMEPAGE_VAR_CUPS_URL=${HOMEPAGE_VAR_CUPS_URL}
@@ -156,5 +157,20 @@ services:
       - TZ=Europe/Madrid
     volumes:
       - ./vaultwarden_data:/data
+    networks:
+      - proxy_net
+
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest-ultra-lite
+    container_name: stirling-pdf
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      - DOCKER_ENABLE_SECURITY=false
+      - JAVA_TOOL_OPTIONS=-Xmx512m
+      - SYSTEM_DEFAULTLOCALE=${DEFAULT_LOCALE:-en-GB}
+      - TZ=Europe/Madrid
+    volumes:
+      - ./stirling_data/configs:/configs
     networks:
       - proxy_net

@@ -20,6 +20,13 @@
         server: my-docker
         container: vaultwarden
         showStats: true
+    - Stirling PDF:
+        icon: stirling-pdf.png
+        href: "{{HOMEPAGE_VAR_PDF_URL}}"
+        description: Private PDF tools and document utilities
+        server: my-docker
+        container: stirling-pdf
+        showStats: true
 
 - Infrastructure:
     - Beszel:
