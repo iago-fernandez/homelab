@@ -1,22 +1,59 @@
-- Infrastructure:
-    - Router:
-        icon: router.png
-        href: http://router.lan
-        description: Local network gateway
+- Applications:
+    - Home Library:
+        icon: mdi-bookshelf
+        href: "{{HOMEPAGE_VAR_LIBRARY_URL}}"
+        description: Home book catalog and personal library
+        server: my-docker
+        container: home-library-app
+        showStats: true
     - Seafile:
         icon: seafile.png
         href: "{{HOMEPAGE_VAR_SEAFILE_URL}}"
-        description: Private cloud storage & sync
+        description: Private cloud storage and file sync
+        server: my-docker
+        container: seafile
+        showStats: true
+
+- Infrastructure:
+    - Beszel:
+        icon: beszel.png
+        href: "{{HOMEPAGE_VAR_BESZEL_URL}}"
+        description: System and container metrics
+        server: my-docker
+        container: beszel
+        showStats: true
     - Nginx Proxy Manager:
         icon: nginx-proxy-manager.png
         href: "{{HOMEPAGE_VAR_NPM_URL}}"
-        description: Reverse proxy management
-    - Postgres:
+        description: Reverse proxy and SSL management
+        server: my-docker
+        container: nginx-proxy-manager
+        showStats: true
+    - Home Library API:
+        icon: mdi-api
+        description: Rust backend service
+        server: my-docker
+        container: home-library-api
+        showStats: true
+    - PostgreSQL:
         icon: postgresql.png
-        description: Primary relational database
+        description: Home Library relational database
+        server: my-docker
+        container: postgres-db
+        showStats: true
+    - MariaDB:
+        icon: mariadb.png
+        description: Seafile relational database
+        server: my-docker
+        container: seafile-mysql
+        showStats: true
 
-- Quick Links & Devices:
+- Network and Devices:
+    - Router:
+        icon: router.png
+        href: http://192.168.1.1
+        description: Local network gateway
     - Network Printer:
         icon: mdi-printer
-        href: http://raspberry.lan:631
-        description: CUPS & IPP network printing service
+        href: "{{HOMEPAGE_VAR_CUPS_URL}}"
+        description: CUPS and IPP network printing service
