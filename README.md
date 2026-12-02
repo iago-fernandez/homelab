@@ -18,10 +18,12 @@ The system is built on a hybrid architecture, combining bare-metal networking da
 * **Routing:** Nginx Proxy Manager handling internal reverse proxying and SSL termination.
 * **Hardware Management:** Network UPS Tools (NUT) running on bare metal to monitor power states and orchestrate safe shutdowns.
 * **Network Printing:** CUPS daemon and Avahi (mDNS) providing driverless IPP and AirPrint services across internal subnets.
+* **Backups:** Automated nightly Restic snapshots via `systemd` timers capturing hot PostgreSQL and MariaDB dumps, service configurations, and uploads, complemented by on-demand incremental SFTP off-site pulls.
 
 ### Core Services
 
 * **Homepage:** A secure, local dashboard providing centralized access to the infrastructure.
+* **Beszel:** Lightweight server and container telemetry dashboard communicating over a local Unix socket.
 * **Seafile:** A high-performance, private cloud storage solution with data syncing capabilities.
 * **Home Library System:** A custom-engineered, multi-container full-stack application (Rust/Axum API + SvelteKit/Nginx SPA) dedicated to physical asset management.
 * **PostgreSQL:** The primary relational database, securely isolated from external access, backing the Home Library API (while Seafile uses a dedicated MariaDB instance).
@@ -42,6 +44,7 @@ This infrastructure is optimized for resource-constrained edge computing while m
 ```text
 .
 ├── baremetal
+│   ├── backup                   # Restic nightly backup script, systemd units, and pull client
 │   ├── nut                      # Sanitized Network UPS Tools configurations
 │   └── wireguard                # VPN interface and automated client scripts
 ├── docker
