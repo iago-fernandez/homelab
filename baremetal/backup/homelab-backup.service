@@ -1,0 +1,10 @@
+[Unit]
+Description=Homelab Nightly Restic Backup
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/homelab-backup.sh
+Nice=10
+IOSchedulingClass=idle
