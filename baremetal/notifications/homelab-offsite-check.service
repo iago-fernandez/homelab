@@ -1,0 +1,8 @@
+[Unit]
+Description=Check Off-site Homelab Backup Age
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/check-offsite-backup.sh

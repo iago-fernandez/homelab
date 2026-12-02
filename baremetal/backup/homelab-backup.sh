@@ -17,10 +17,27 @@ export RESTIC_REPOSITORY
 export RESTIC_PASSWORD
 
 STAGE_DIR="$(mktemp -d /tmp/homelab-backup.XXXXXX)"
+START_TS="$(date +%s)"
+NOTIFY_BIN="/usr/local/sbin/notify-telegram.sh"
+
+notify() {
+    if [[ -x "$NOTIFY_BIN" ]]; then
+        "$NOTIFY_BIN" "$1" "$2" "$3" || true
+    fi
+}
+
 cleanup() {
     rm -rf "$STAGE_DIR"
 }
+
+on_error() {
+    local exit_code="$?"
+    local line_no="$1"
+    notify "WARNING" "Nightly Backup Failed" "Restic backup failed at line ${line_no} with exit code ${exit_code}. Check journalctl -u homelab-backup.service."
+}
+
 trap cleanup EXIT
+trap 'on_error $LINENO' ERR
 
 # Dump PostgreSQL and MariaDB cleanly without stopping containers
 docker exec "$POSTGRES_CONTAINER" \
@@ -65,3 +82,7 @@ restic forget \
     --prune
 
 restic check --read-data-subset=5%
+
+ELAPSED="$(( $(date +%s) - START_TS ))"
+REPO_SIZE="$(du -sh "$RESTIC_REPOSITORY" | awk '{print $1}')"
+notify "INFO" "Nightly Backup Completed" "Restic snapshot and integrity check passed in ${ELAPSED}s. Repository size: ${REPO_SIZE}."

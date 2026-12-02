@@ -1,0 +1,11 @@
+[Unit]
+Description=Send Silent Boot Notification to Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/notify-telegram.sh INFO "System Booted" "Raspberry Pi booted and network is online."
+
+[Install]
+WantedBy=multi-user.target

@@ -19,6 +19,7 @@ The system is built on a hybrid architecture, combining bare-metal networking da
 * **Hardware Management:** Network UPS Tools (NUT) running on bare metal to monitor power states and orchestrate safe shutdowns.
 * **Network Printing:** CUPS daemon and Avahi (mDNS) providing driverless IPP and AirPrint services across internal subnets.
 * **Backups:** Automated nightly Restic snapshots via `systemd` timers capturing hot PostgreSQL and MariaDB dumps, service configurations, and uploads, complemented by on-demand incremental SFTP off-site pulls.
+* **Notifications:** Severity-based Telegram alerting (`CRITICAL`, `WARNING`, and silent `INFO`) integrated with NUT power events, nightly Restic backups, off-site pull reminders, boot telemetry, and Beszel thresholds.
 
 ### Core Services
 
@@ -45,6 +46,7 @@ This infrastructure is optimized for resource-constrained edge computing while m
 .
 ├── baremetal
 │   ├── backup                   # Restic nightly backup script, systemd units, and pull client
+│   ├── notifications            # Severity-based Telegram alert scripts and systemd timers
 │   ├── nut                      # Sanitized Network UPS Tools configurations
 │   └── wireguard                # VPN interface and automated client scripts
 ├── docker

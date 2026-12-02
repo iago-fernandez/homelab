@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily Daytime Check for Off-site Homelab Backup Reminder
+
+[Timer]
+OnCalendar=*-*-* 19:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
