@@ -1,16 +1,24 @@
 title: Homelab
 port: 3000
-headerStyle: clean
+theme: dark
+color: slate
+headerStyle: boxedWidgets
 target: _blank
 statusStyle: dot
+hideVersion: true
+useEqualHeights: true
 locale: en
 layout:
   Applications:
-    style: grid
+    tab: Applications
+    style: row
     columns: 2
+    header: false
   Infrastructure:
-    style: grid
+    tab: System
+    style: row
     columns: 3
   Network and Devices:
-    style: grid
+    tab: System
+    style: row
     columns: 2
