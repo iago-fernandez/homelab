@@ -62,6 +62,13 @@ BACKUP_PATHS=(
     "$HOMELAB_DIR/docker/vaultwarden_data"
     "$HOMELAB_DIR/docker/.env"
     "$HOMELAB_DIR/docker/home-library-api/.env"
+    "/etc/wireguard"
+    "/etc/nut"
+    "/etc/cups"
+    "/etc/ufw"
+    "/etc/ssh/sshd_config"
+    "/etc/homelab-backup.env"
+    "/etc/homelab-notify.env"
 )
 
 EXISTING_PATHS=()
