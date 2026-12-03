@@ -1,0 +1,39 @@
+/* Centered layout and larger, clearer service cards */
+#page_container {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.service-card {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.75rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+}
+
+.service-icon {
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  min-width: 2.5rem;
+}
+
+.service-icon img,
+.service-icon svg {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+}
+
+.service-name {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+.service-description {
+  font-size: 0.85rem !important;
+  opacity: 0.8;
+}
