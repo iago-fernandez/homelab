@@ -1,0 +1,8 @@
+[Unit]
+Description=Check CUPS Printers for Low Consumables and Hardware Alerts
+After=cups.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/check-printers.sh
