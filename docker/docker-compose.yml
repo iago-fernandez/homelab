@@ -26,6 +26,7 @@ services:
       - LANG=en_US.UTF-8
     volumes:
       - ./homepage/config:/app/config
+      - /var/lib/homelab/homepage:/app/public/data:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /etc/os-release:/etc/os-release:ro
       - /proc:/host/proc:ro
