@@ -58,7 +58,38 @@
         icon: router.png
         href: http://192.168.1.1
         description: Local network gateway
-    - Network Printer:
+    - Laser Printer:
         icon: mdi-printer
         href: "{{HOMEPAGE_VAR_CUPS_URL}}"
-        description: CUPS and IPP network printing service
+        description: Monochrome laser supplies
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3000/data/printers.json
+          refreshInterval: 60000
+          mappings:
+            - field: mono.toner
+              label: Toner
+            - field: mono.drum
+              label: Drum
+              format: percent
+    - Color Printer:
+        icon: mdi-printer
+        href: "{{HOMEPAGE_VAR_CUPS_URL}}"
+        description: Color ink levels
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3000/data/printers.json
+          refreshInterval: 60000
+          mappings:
+            - field: color.black
+              label: Black
+              format: percent
+            - field: color.cyan
+              label: Cyan
+              format: percent
+            - field: color.magenta
+              label: Magenta
+              format: percent
+            - field: color.yellow
+              label: Yellow
+              format: percent
