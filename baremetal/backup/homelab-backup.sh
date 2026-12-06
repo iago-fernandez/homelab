@@ -67,6 +67,7 @@ BACKUP_PATHS=(
     "/etc/cups"
     "/etc/ufw"
     "/etc/ssh/sshd_config"
+    "/etc/ssh/sshd_config.d"
     "/etc/homelab-backup.env"
     "/etc/homelab-notify.env"
 )
