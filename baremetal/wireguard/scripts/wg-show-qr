@@ -8,6 +8,7 @@ n="${1:-}"
 which="${2:-both}"
 
 [ -n "$n" ] || { echo "Usage: wg-show-qr <name> [both|full|split]"; exit 1; }
+[[ "$n" =~ ^[A-Za-z0-9._-]+$ ]] && [[ "$n" != .* ]] && [[ "$n" != *".."* ]] || { echo "Invalid name format"; exit 2; }
 command -v qrencode >/dev/null || { echo "Error: qrencode is not installed"; exit 1; }
 
 f="/etc/wireguard/clients/$n/$n-full.conf"
@@ -15,14 +16,17 @@ s="/etc/wireguard/clients/$n/$n-split.conf"
 
 case "$which" in
   full)
+    [ -f "$f" ] || { echo "Missing $f"; exit 2; }
     echo "=== $n (full tunnel) ==="
     qrencode -t ansiutf8 < "$f"
     ;;
   split)
+    [ -f "$s" ] || { echo "Missing $s"; exit 2; }
     echo "=== $n (split tunnel) ==="
     qrencode -t ansiutf8 < "$s"
     ;;
   both)
+    [ -f "$f" ] && [ -f "$s" ] || { echo "Missing config files for $n"; exit 2; }
     echo "=== $n (full tunnel) ==="
     qrencode -t ansiutf8 < "$f"
     echo

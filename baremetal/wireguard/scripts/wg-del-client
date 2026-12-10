@@ -6,6 +6,7 @@ set -euo pipefail
 
 n="${1:-}"
 [ -n "$n" ] || { echo "Usage: wg-del-client <name>"; exit 1; }
+[[ "$n" =~ ^[A-Za-z0-9._-]+$ ]] && [[ "$n" != .* ]] && [[ "$n" != *".."* ]] || { echo "Invalid name format"; exit 2; }
 
 d="/etc/wireguard/clients/$n"
 [ -d "$d" ] || { echo "Client directory $d does not exist"; exit 2; }
