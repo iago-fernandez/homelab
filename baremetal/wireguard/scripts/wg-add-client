@@ -18,25 +18,52 @@ srv_conf="$WG/$srv_if.conf"
 [ -f "$srv_conf" ] || { echo "Missing $srv_conf"; exit 3; }
 command -v wg >/dev/null || { echo "wireguard-tools not found"; exit 3; }
 
-# Get endpoint from file if not provided as argument
-[ -n "$endpoint" ] || { [ -f "$WG/WG_ENDPOINT" ] && endpoint="$(cat "$WG/WG_ENDPOINT")"; }
+# Load optional WireGuard defaults from wireguard.env
+if [ -f "$WG/wireguard.env" ]; then
+    set -a
+    # shellcheck source=/dev/null
+    source "$WG/wireguard.env"
+    set +a
+fi
+
+subnet_prefix="${WG_SUBNET_PREFIX:-10.8.0}"
+vpn_cidr="${WG_VPN_CIDR:-${subnet_prefix}.0/24}"
+lan_cidr="${WG_LAN_CIDR:-192.168.1.0/24}"
+client_dns="${WG_DNS:-1.1.1.1, 1.0.0.1}"
+client_mtu="${WG_MTU:-1420}"
+
+# Get endpoint from argument, wireguard.env, or WG_ENDPOINT file
+if [ -z "$endpoint" ]; then
+    if [ -n "${WG_ENDPOINT:-}" ]; then
+        endpoint="$WG_ENDPOINT"
+    elif [ -f "$WG/WG_ENDPOINT" ]; then
+        endpoint="$(tr -d '\r\n' < "$WG/WG_ENDPOINT")"
+    fi
+fi
 [ -n "$endpoint" ] || { echo "Endpoint required (IP_or_domain:port)"; exit 4; }
+
+# Prevent accidental overwrite of an existing client
+dir="$WG/clients/$name"
+[ ! -d "$dir" ] || { echo "Client $name already exists in $dir"; exit 7; }
 
 # Get server public key
 srv_pub="$(wg show "$srv_if" public-key 2>/dev/null || true)"
 [ -n "$srv_pub" ] || { [ -f "$WG/keys/server.pub" ] && srv_pub="$(tr -d '\n' < "$WG/keys/server.pub")"; }
 [ -n "$srv_pub" ] || { echo "Could not obtain server public key"; exit 5; }
 
-# Assign next available IP in 10.8.0.0/24
+# Assign next available IP in subnet
 used="$(wg show "$srv_if" allowed-ips 2>/dev/null | awk '{sub(/\/32$/,"",$2);print $2}')"
+ip=""
 for i in $(seq 2 254); do
-    ip="10.8.0.$i"
-    grep -qx "$ip" <<<"$used" || break
+    candidate="${subnet_prefix}.${i}"
+    if ! grep -qx "$candidate" <<<"$used"; then
+        ip="$candidate"
+        break
+    fi
 done
-[ -n "${ip:-}" ] || { echo "No available IPs in 10.8.0.0/24"; exit 6; }
+[ -n "$ip" ] || { echo "No available IPs in $vpn_cidr"; exit 6; }
 
 # Create client directory and generate keys
-dir="$WG/clients/$name"
 install -d -m700 "$dir"
 umask 077
 wg genkey > "$dir/private.key"
@@ -57,9 +84,8 @@ gen() {
 [Interface]
 PrivateKey = $priv
 Address = $ip/32
-# DNS points to the router to resolve .lan records
-DNS = 192.168.1.1
-MTU = 1420
+DNS = $client_dns
+MTU = $client_mtu
 
 [Peer]
 PublicKey = $srv_pub
@@ -73,9 +99,11 @@ CONF
 
 # Generate both Full and Split tunnel configs
 gen full  "$dir/$name-full.conf"  "0.0.0.0/0, ::/0"
-gen split "$dir/$name-split.conf" "10.8.0.0/24, 192.168.1.0/24"
+gen split "$dir/$name-split.conf" "${vpn_cidr}, ${lan_cidr}"
 
 echo "Success: $name ($ip) created in $dir"
 
-# Display QR codes automatically after creation
-/etc/wireguard/scripts/wg-show-qr "$name"
+# Display QR codes automatically after creation when running in a terminal
+if [ -t 1 ] && [ -x /etc/wireguard/scripts/wg-show-qr ]; then
+    /etc/wireguard/scripts/wg-show-qr "$name"
+fi
