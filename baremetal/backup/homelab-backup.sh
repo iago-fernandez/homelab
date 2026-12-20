@@ -16,7 +16,9 @@ set +a
 export RESTIC_REPOSITORY
 export RESTIC_PASSWORD
 
-STAGE_DIR="$(mktemp -d /tmp/homelab-backup.XXXXXX)"
+STAGE_DIR="/tmp/homelab-backup-stage"
+rm -rf "$STAGE_DIR"
+mkdir -p -m 700 "$STAGE_DIR"
 START_TS="$(date +%s)"
 NOTIFY_BIN="/usr/local/sbin/notify-telegram.sh"
 
@@ -85,6 +87,7 @@ restic backup \
     "${EXISTING_PATHS[@]}"
 
 restic forget \
+    --group-by host,tags \
     --keep-daily "${KEEP_DAILY:-7}" \
     --keep-weekly "${KEEP_WEEKLY:-4}" \
     --keep-monthly "${KEEP_MONTHLY:-6}" \
